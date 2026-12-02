@@ -33,47 +33,47 @@ const getAllEventsService = async () => {
 
 const getSingleEventService = async (eventId: number) => {
 
-  //  if (!Number.isInteger(eventId) || eventId <= 0) {
-  //   throw new Error("Invalid event id")
-  // }
+   if (!Number.isInteger(eventId) || eventId <= 0) {
+    throw new Error("Invalid event id")
+  }
 
-  // const result = await pool.query(
-  //   `SELECT e.id, e.title, e.description, e.category, e.date, e.location,
-  //             e.total_seats, e.available_seats, e.price, e.organizer_id,
-  //             e.created_at, e.updated_at,
-  //             u.id AS u_id, u.name AS u_name, u.email AS u_email
-  //      FROM events e
-  //      JOIN users u ON u.id = e.organizer_id
-  //      WHERE e.id = $1`,
-  //   [eventId],
-  // );
+  const result = await pool.query(
+    `SELECT e.id, e.title, e.description, e.category, e.date, e.location,
+              e.total_seats, e.available_seats, e.price, e.organizer_id,
+              e.created_at, e.updated_at,
+              u.id AS u_id, u.name AS u_name, u.email AS u_email
+       FROM events e
+       JOIN users u ON u.id = e.organizer_id
+       WHERE e.id = $1`,
+    [eventId],
+  );
 
-  // if (result.rows.length === 0) {
-  //   throw new Error("Event not found")
-  // }
+  if (result.rows.length === 0) {
+    throw new Error("Event not found")
+  }
 
-  // const row = result.rows[0];
+  const row = result.rows[0];
 
-  // const data = {
-  //   id: row.id,
-  //   title: row.title,
-  //   description: row.description,
-  //   category: row.category,
-  //   date: row.date,
-  //   location: row.location,
-  //   total_seats: row.total_seats,
-  //   available_seats: row.available_seats,
-  //   price: row.price,
-  //   organizer_id: row.organizer_id,
-  //   organizer: {
-  //     id: row.u_id,
-  //     name: row.u_name,
-  //     email: row.u_email,
-  //   },
-  //   created_at: row.created_at,
-  //   updated_at: row.updated_at,
-  // };
-  // return data;
+  const data = {
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    category: row.category,
+    date: row.date,
+    location: row.location,
+    total_seats: row.total_seats,
+    available_seats: row.available_seats,
+    price: row.price,
+    organizer_id: row.organizer_id,
+    organizer: {
+      id: row.u_id,
+      name: row.u_name,
+      email: row.u_email,
+    },
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+  };
+  return data;
 };
 
 const SOLD_TICKETS = `(SELECT COALESCE(SUM(tickets_booked), 0)
