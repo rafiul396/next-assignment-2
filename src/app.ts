@@ -9,7 +9,7 @@ const app: Application = express()
 app.use(express.json());
 
 app.get('/', (req: Request, res: Response) => {
-  res.status(200).json('Hello World!')
+  res.status(200).json({greeting: "Welcome to Evenhive"})
 })
 
 app.use("/api/v1/auth", authRouter)
