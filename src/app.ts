@@ -2,8 +2,7 @@ import type { Application, Request, Response } from "express";
 import { authRouter } from "./modules/auth/auth.route";
 import { eventsRouter } from "./modules/events/events.route";
 import { bookingsRouter } from "./modules/bookings/booking.route";
-// import { userRoute } from "./modules/users/users.route";
-const express = require('express');
+import express from 'express';
 const app: Application = express()
 
 app.use(express.json());

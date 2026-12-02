@@ -1,6 +1,7 @@
 import { pool } from "../../db";
+import type { EventOptionalFields } from "./events.interface";
 
-const createEventsService = async (payload: any, organizedId: number) => {
+const createEventsService = async (payload: EventOptionalFields, organizedId: number) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
   const event = await pool.query(
