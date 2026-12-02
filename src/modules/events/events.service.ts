@@ -166,7 +166,6 @@ const updateEventService = async (payload: any, eventId: number, userId: number)
 };
 
 const deleteEventService = async (id: string, organizerId: number) => {
-  // Event khuje ber koro (event id diye)
   const found = await pool.query(
     "SELECT id, organizer_id FROM events WHERE id = $1",
     [id],
@@ -176,7 +175,6 @@ const deleteEventService = async (id: string, organizerId: number) => {
     throw new Error("Event not found");
   }
 
-  // Owner check
   if (Number(found.rows[0].organizer_id) !== Number(organizerId)) {
     throw new Error("You can only delete your own events");
   }
