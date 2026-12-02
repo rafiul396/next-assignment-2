@@ -25,10 +25,10 @@ const createEventsService = async (payload: EventOptionalFields, organizedId: nu
 };
 
 const getAllEventsService = async () => {
-  const events = await pool.query(`
-        SELECT * FROM events
-        `);
-  return events;
+  // const events = await pool.query(`
+  //       SELECT * FROM events
+  //       `);
+  // return events;
 };
 
 const getSingleEventService = async (eventId: number) => {
