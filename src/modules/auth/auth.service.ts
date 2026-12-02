@@ -24,49 +24,49 @@ const createAuthService = async (payload: IUser) => {
 };
 
 const loginUserIntoDB = async (payload: any) => {
-  const { email, password } = payload;
+  // const { email, password } = payload;
 
-  if (!email || !password) {
-    throw new Error("validation failure");
-  }
+  // if (!email || !password) {
+  //   throw new Error("validation failure");
+  // }
 
-  const user = await pool.query(
-    `
-        SELECT * FROM users WHERE email = $1
-        `,
-    [email],
-  );
+  // const user = await pool.query(
+  //   `
+  //       SELECT * FROM users WHERE email = $1
+  //       `,
+  //   [email],
+  // );
 
-  if (user.rowCount === 0) {
-    throw new Error("Invalid email or password");
-  }
+  // if (user.rowCount === 0) {
+  //   throw new Error("Invalid email or password");
+  // }
 
-  const matchPassword = await bcrypt.compare(password, user.rows[0].password);
+  // const matchPassword = await bcrypt.compare(password, user.rows[0].password);
 
-  if (!matchPassword) {
-    throw new Error("Invalid email or password");
-  }
+  // if (!matchPassword) {
+  //   throw new Error("Invalid email or password");
+  // }
 
-  const jwtPayload = {
-    id: user.rows[0].id,
-    name: user.rows[0].name,
-    email: user.rows[0].email,
-  };
+  // const jwtPayload = {
+  //   id: user.rows[0].id,
+  //   name: user.rows[0].name,
+  //   email: user.rows[0].email,
+  // };
 
-  const token = jwt.sign(
-    jwtPayload,
-    config.secret_key,
-    { expiresIn: "1d" },
-  );
+  // const token = jwt.sign(
+  //   jwtPayload,
+  //   config.secret_key,
+  //   { expiresIn: "1d" },
+  // );
 
-  const userInfo = {
-    id: user.rows[0].id,
-    name: user.rows[0].name,
-    email: user.rows[0].email,
-    role: user.rows[0].role,
-  };
+  // const userInfo = {
+  //   id: user.rows[0].id,
+  //   name: user.rows[0].name,
+  //   email: user.rows[0].email,
+  //   role: user.rows[0].role,
+  // };
 
-  return { token, user: userInfo };
+  // return { token, user: userInfo };
 };
 
 export const authService = {
