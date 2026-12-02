@@ -87,7 +87,6 @@ const updateEventService = async (payload: any, eventId: number, userId: number)
       [eventId],
     );
 
-    // console.log("userId:", userId, typeof userId, found);
 
     if (found.rows.length === 0) {
       throw new Error("Event not found")
@@ -99,7 +98,6 @@ const updateEventService = async (payload: any, eventId: number, userId: number)
 
     
 
-    // Shudhu allowed field gulo nao, baki shob ignore
     const { title, description, category, date, location, total_seats, price } =
       payload ?? {};
 
@@ -110,7 +108,6 @@ const updateEventService = async (payload: any, eventId: number, userId: number)
       sets.push(`${column} = $${values.length}`);
     };
 
-    // Text field gulo
     const textFields = { title, description, category, location };
     for (const [column, value] of Object.entries(textFields)) {
       if (value === undefined) continue;
@@ -147,7 +144,6 @@ const updateEventService = async (payload: any, eventId: number, userId: number)
       seatGuard = `AND $${idx}::int >= ${SOLD_TICKETS}`;
     }
 
-    // Empty body / kono valid field nai
     if (sets.length === 0) {
       throw new Error("At least one updatable field is required");
     }
@@ -162,7 +158,6 @@ const updateEventService = async (payload: any, eventId: number, userId: number)
       values,
     );
 
-    // Event ache (upore check korechi), tai 0 row mane seat guard fail
     if (result.rows.length === 0) {
       throw new Error("total_seats cannot be lower than the tickets already sold");
     }
@@ -186,7 +181,6 @@ const deleteEventService = async (id: string, organizerId: number) => {
     throw new Error("You can only delete your own events");
   }
 
-  // Delete shudhu tokhon-i jokhon owner match kore ar confirmed booking nai
   const result = await pool.query(
     `DELETE FROM events e
      WHERE e.id = $1
@@ -199,7 +193,6 @@ const deleteEventService = async (id: string, organizerId: number) => {
     [id, organizerId],
   );
 
-  // Event ache, owner o thik, tahole 0 row mane confirmed booking ache
   if (result.rows.length === 0) {
     throw new Error("Cannot delete an event that has confirmed bookings");
   }
